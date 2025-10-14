@@ -2,6 +2,13 @@ connection: "test_ml_123_shimodas"
 
 include: "/views/*.view.lkml"                # include all views in the views/ folder in this project
 
+datagroup: shimods_default_datagroup {
+  # sql_trigger: SELECT MAX(id) FROM etl_log;;
+  max_cache_age: "1 hour"
+}
+
+persist_with: shimods_default_datagroup
+
 explore: test_2 {
   hidden: yes
   join: test_2__years {
